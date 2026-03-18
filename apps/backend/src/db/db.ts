@@ -1,0 +1,47 @@
+import { dbConfig } from "@backend/db/config.db";
+import { AccountTable } from "@backend/modules/auth/tables/account.auth.table";
+import { SessionTable } from "@backend/modules/auth/tables/session.auth.table";
+import { VerificationTable } from "@backend/modules/auth/tables/verification.auth.table";
+import { PgTbusTaskLogTable } from "@backend/modules/events/tables/pg_tbus_task_log.table";
+import { FileTable } from "@backend/modules/files/tables/files.table";
+import { JournalEntryTable } from "@backend/modules/journal-entries/tables/journal_entries.table";
+import { ApiProductRequestLogsTable } from "@backend/modules/logs/tables/api_product_request_logs.table";
+import { PromptsTable } from "@backend/modules/prompts/tables/prompts.table";
+import { SubscriptionsTable } from "@backend/modules/subscriptions/tables/subscriptions.table";
+import { TeamMemberTable } from "@backend/modules/teams/tables/team_members.table";
+import { TeamApiTable } from "@backend/modules/teams/tables/teams_api.table";
+import { TeamAppTable } from "@backend/modules/teams/tables/teams_app.table";
+import { UserTable } from "@backend/modules/users/tables/users.table";
+import { OfflineErrorsTable } from "@backend/modules/offline_errors/tables/offline_errors.table";
+import { orchidORM } from "orchid-orm/node-postgres";
+// Phase 0 Complete: All database tables registered
+export const db = orchidORM(
+	{
+		...dbConfig,
+		log: false,
+	},
+	{
+		// App sync tables
+		users: UserTable,
+		journalEntries: JournalEntryTable,
+		prompts: PromptsTable,
+		teamsApp: TeamAppTable,
+		teamMembers: TeamMemberTable,
+		files: FileTable,
+		offlineErrors: OfflineErrorsTable,
+
+		// API only
+
+		teamsApi: TeamApiTable,
+		subscriptions: SubscriptionsTable,
+		apiProductRequestLogs: ApiProductRequestLogsTable,
+
+		// Backend only
+		sessions: SessionTable,
+		accounts: AccountTable,
+		verifications: VerificationTable,
+		pgTbusTaskLogs: PgTbusTaskLogTable,
+	},
+);
+
+export type Db = typeof db;
